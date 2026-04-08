@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=development
+      - DB_DRIVER=sqlite
+      - DB_NAME=table_order
+      - JWT_SECRET_KEY=docker-dev-secret-change-in-prod
+      - CORS_ORIGINS=*
+      - LOG_LEVEL=INFO
+    volumes:
+      - app-data:/app
+      - uploads:/app/uploads
+    restart: unless-stopped
+
+volumes:
+  app-data:
+  uploads:
